@@ -1,3 +1,4 @@
+
 package com.example.pocketchef
 
 import android.os.Bundle
@@ -5,7 +6,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,27 +21,22 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    GreetingScreen()
+
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding->
+                    GreetingScreen(modifier= Modifier.padding(innerPadding))
+
                 }
+
+
             }
         }
     }
 }
 
 @Composable
-fun GreetingScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = "Hello Android!",
-            fontSize = 24.sp
-        )
-
-    }
+fun GreetingScreen(modifier: Modifier) {
+    Text(
+        text = "hello world"
+    )
 }
+
